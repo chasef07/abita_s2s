@@ -136,7 +136,7 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
         with (
             patch.dict(
                 "os.environ",
-                {"ABITA_CONSOLE_OFFICE": "spring-hill", "OPENAI_API_KEY": "offline"},
+                {"ABITA_CONSOLE_OFFICE": "spring-hill"},
                 clear=True,
             ),
             patch.object(startup, "AgentSession", generic),
@@ -223,7 +223,6 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
 class StagingConfigTests(unittest.TestCase):
     def test_staging_never_inherits_production_backend_keys(self):
         env = {
-            "OPENAI_API_KEY": "offline",
             "LIVEKIT_AGENT_DEPLOYMENT": "staging",
             "AMD_API_URL": "https://production.example",
             "AMD_API_TOKEN": "production",
@@ -236,7 +235,6 @@ class StagingConfigTests(unittest.TestCase):
 
     def test_staging_requires_every_key_and_distinct_credentials(self):
         env = {
-            "OPENAI_API_KEY": "offline",
             "LIVEKIT_AGENT_DEPLOYMENT": "staging",
             "STAGING_AMD_API_URL": "https://sandbox.example",
             "STAGING_AMD_API_TOKEN": "sandbox",
@@ -270,7 +268,7 @@ class StagingConfigTests(unittest.TestCase):
         with (
             patch.dict(
                 "os.environ",
-                {"OPENAI_API_KEY": "offline", "LIVEKIT_AGENT_DEPLOYMENT": "preview"},
+                {"LIVEKIT_AGENT_DEPLOYMENT": "preview"},
                 clear=True,
             ),
             self.assertRaises(ValueError),

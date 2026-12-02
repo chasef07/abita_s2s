@@ -282,7 +282,7 @@ async def start_voice_call(ctx: JobContext, *, simulation=None) -> None:
         else:
             logger.error("Product call reporting unavailable: caller phone missing")
     try:
-        model = create_model(config, office_knowledge, insurance_list)
+        model = create_model(office_knowledge, insurance_list)
         session = AgentSession[CallState](
             userdata=state,
             llm=model,

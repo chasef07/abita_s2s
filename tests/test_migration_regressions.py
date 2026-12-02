@@ -34,7 +34,6 @@ class MigrationRegressionTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "ACUITY_PRODUCT_HANDOFF_URL": " http://127.0.0.1:8000/v1/handoffs/ ",
                 "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
                 "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
@@ -63,7 +62,6 @@ class MigrationRegressionTests(unittest.IsolatedAsyncioTestCase):
             with patch.dict(
                 "os.environ",
                 {
-                    "OPENAI_API_KEY": "offline",
                     "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs/",
                     "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
                     "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": practice,
@@ -93,7 +91,6 @@ class MigrationRegressionTests(unittest.IsolatedAsyncioTestCase):
 
     def test_product_handoff_url_validation(self):
         env = {
-            "OPENAI_API_KEY": "offline",
             "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
             "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
         }

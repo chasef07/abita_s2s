@@ -681,7 +681,6 @@ class ReportingConfigTests(unittest.TestCase):
                 patch.dict(
                     "os.environ",
                     {
-                        "OPENAI_API_KEY": "offline",
                         "ACUITY_PRODUCT_INTERACTION_URL": url,
                     },
                     clear=True,
@@ -693,7 +692,6 @@ class ReportingConfigTests(unittest.TestCase):
             patch.dict(
                 "os.environ",
                 {
-                    "OPENAI_API_KEY": "offline",
                     "ACUITY_PRODUCT_INTERACTION_URL": "https://product.test/v1/ai/interactions",
                 },
                 clear=True,
@@ -706,7 +704,6 @@ class ReportingConfigTests(unittest.TestCase):
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "ACUITY_PRODUCT_INTERACTION_URL": "https://production.test/v1/ai/interactions",
                 "LIVEKIT_AGENT_DEPLOYMENT": "staging",
                 "STAGING_ACUITY_PRODUCT_KNOWLEDGE_URL": "https://sandbox.test/v1/agent/knowledge/search",

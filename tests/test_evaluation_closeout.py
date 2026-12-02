@@ -106,7 +106,7 @@ class JevCloseoutTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["reason"], "native_report_unavailable")
 
     def test_openrouter_key_is_loaded_with_config(self):
-        env = {"OPENAI_API_KEY": "offline", "OPENROUTER_API_KEY": " offline-key "}
+        env = {"OPENROUTER_API_KEY": " offline-key "}
         with patch.dict("os.environ", env):
             self.assertEqual(load_config().openrouter_key, "offline-key")
         with patch.dict("os.environ", {**env, "OPENROUTER_API_KEY": ""}):

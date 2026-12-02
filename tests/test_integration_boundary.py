@@ -42,7 +42,6 @@ from abita_s2s.integrations.scheduling_http import (
 from abita_s2s.offices import SPRING_HILL
 
 PRODUCT = Config(
-    "offline",
     product_secret="test-secret",
     staff_tasks_url="https://product.test/v1/tasks",
     knowledge_url="https://product.test/v1/agent/knowledge/read",
@@ -582,7 +581,7 @@ class BoundaryTests(unittest.IsolatedAsyncioTestCase):
                 else:
                     self.assertEqual(result, expected)
         self.assertEqual(
-            await Product(self.client(Recorder()), Config("offline")).admit(
+            await Product(self.client(Recorder()), Config()).admit(
                 "spring-hill", "call", ""
             ),
             Refusal("not_configured", "not_configured"),
@@ -616,7 +615,6 @@ class BoundaryTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(server.close)
         port = server.sockets[0].getsockname()[1]
         config = Config(
-            "offline",
             handoff=HandoffConfig(
                 f"http://127.0.0.1:{port}/v1/handoffs",
                 "handoff-secret",

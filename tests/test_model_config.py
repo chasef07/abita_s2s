@@ -6,9 +6,9 @@ from datetime import datetime
 from unittest.mock import patch
 
 from livekit.agents import inference
-from livekit.plugins.openai.realtime import GPTLiveSession
+from livekit.agents.inference.realtime import DuplexSession
 
-from abita_s2s.config import Config
+from abita_s2s.config import load_config
 from abita_s2s.model_config import CallModel, create_model
 from abita_s2s.prompt import load_prompt
 
@@ -38,13 +38,12 @@ class ModelConfigTests(unittest.TestCase):
                         instant
                     ).astimezone(tz)
                     create_model(
-                        Config(openai_api_key="offline"),
                         "Hours\nWeekdays.",
                         "### Medical visits",
                     )
-                    instructions = model.call_args.kwargs["responses_options"][
-                        "instructions"
-                    ]
+                    instructions = model.call_args.kwargs["extra_kwargs"][
+                        "responses_options"
+                    ]["instructions"]
                     self.assertEqual(
                         instructions,
                         load_prompt("thinker").format(
@@ -67,16 +66,18 @@ class ModelConfigTests(unittest.TestCase):
                 clock.now.side_effect = lambda tz, instant=instant: (
                     datetime.fromisoformat(instant).astimezone(tz)
                 )
-                create_model(Config(openai_api_key="offline"), "Hours", "Plans")
+                create_model("Hours", "Plans")
                 instructions.append(
-                    model.call_args.kwargs["responses_options"]["instructions"]
+                    model.call_args.kwargs["extra_kwargs"]["responses_options"][
+                        "instructions"
+                    ]
                 )
         self.assertEqual(instructions[0], instructions[1])
 
     def test_thinker_reasons_at_high_effort(self):
         with patch("abita_s2s.model_config.CallModel") as model:
-            create_model(Config(openai_api_key="offline"), "", "")
-        options = model.call_args.kwargs["responses_options"]
+            create_model("", "")
+        options = model.call_args.kwargs["extra_kwargs"]["responses_options"]
         self.assertEqual(options["model"], "gpt-6.1-terra")
         self.assertEqual(options["reasoning"], {"effort": "high"})
 
@@ -84,22 +85,24 @@ class ModelConfigTests(unittest.TestCase):
         with patch.dict(
             os.environ, {"LIVEKIT_API_KEY": "offline", "LIVEKIT_API_SECRET": "offline"}
         ):
-            model = create_model(Config(openai_api_key="offline"), "", "")
+            model = create_model("", "")
         detector = model._opts.delegation_recovery["detector"].model
         self.assertIsInstance(detector, inference.LLM)
         self.assertEqual(detector.model, "google/gemma-4-31b-it")
 
     def test_thinker_calls_one_tool_at_a_time(self):
         with patch("abita_s2s.model_config.CallModel") as model:
-            create_model(Config(openai_api_key="offline"), "", "")
-        options = model.call_args.kwargs["responses_options"]
+            create_model("", "")
+        options = model.call_args.kwargs["extra_kwargs"]["responses_options"]
         self.assertIs(options["parallel_tool_calls"], False)
 
 
 class CallModelTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        with patch.object(GPTLiveSession, "_main_task", idle):
-            self.model = CallModel(api_key="offline")
+        with patch.object(DuplexSession, "_main_task", idle):
+            self.model = CallModel(
+                model="openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+            )
             self.live = self.model.session()
         self.addAsyncCleanup(self.model.aclose)
         self.addAsyncCleanup(self.live.aclose)
@@ -114,3 +117,26 @@ class CallModelTests(unittest.IsolatedAsyncioTestCase):
             },
         )
         self.assertEqual(self.model.backend.running, {"d1"})
+
+
+class InferenceRouteTests(unittest.IsolatedAsyncioTestCase):
+    async def test_each_call_speaks_gpt_live_through_livekit_inference(self):
+        with patch.dict(
+            os.environ,
+            {"LIVEKIT_API_KEY": "offline", "LIVEKIT_API_SECRET": "offline"},
+            clear=True,
+        ):
+            model = create_model("", "")
+        self.addAsyncCleanup(model.aclose)
+        with patch.object(DuplexSession, "_main_task", idle):
+            live = model.session()
+        self.addAsyncCleanup(live.aclose)
+        url, headers = live._create_ws_url_and_headers()
+        self.assertTrue(url.startswith("wss://agent-gateway.livekit.cloud/"), url)
+        self.assertIn("model=openai%2Fgpt-live-1.1", url)
+        self.assertTrue(headers["Authorization"].startswith("Bearer "))
+        self.assertEqual(model._opts.voice, "bossa")
+
+    def test_config_loads_without_an_openai_key(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertIsNone(load_config().deployment)

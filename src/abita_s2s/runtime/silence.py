@@ -1,7 +1,7 @@
 """Speak up when LiveKit marks the caller away or a backend response fails; the model never speaks unprompted."""
 
 from livekit.agents import AgentSession, UserStateChangedEvent
-from livekit.plugins.openai.realtime import GPTLiveSession
+from livekit.agents.inference.realtime import DuplexSession
 
 from abita_s2s.call_control import CallControl
 from abita_s2s.prompt import load_prompt
@@ -22,7 +22,7 @@ class BackendResponses:
         self.caller_spoke_since_request = False
         self.on_failure = None
 
-    def follow(self, live: GPTLiveSession) -> None:
+    def follow(self, live: DuplexSession) -> None:
         live.on("openai_server_event_received", self.record)
         live.on("delegation_created", self.delegation_created)
         live.on("input_speech_started", self.caller_turn)

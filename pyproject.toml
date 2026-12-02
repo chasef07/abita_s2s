@@ -10,7 +10,6 @@ requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.29.0,<1",
     "livekit-agents>=1.9.1,<2",
-    "livekit-plugins-openai>=1.9.0,<2",
     "metaphone>=0.6,<1",
     "pydantic>=2.14.4,<3",
     "python-dotenv>=1.2.4",

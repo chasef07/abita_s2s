@@ -18,7 +18,6 @@ from abita_s2s.state import CallContext, CallState
 from abita_s2s.tools.registry import offer
 
 CONFIG = Config(
-    "offline",
     knowledge_url="https://product.example/v1/agent/knowledge/read",
     product_secret="test-secret",
 )
@@ -129,7 +128,7 @@ class OfficeKnowledgeTests(unittest.IsolatedAsyncioTestCase):
                 "invalid_response",
             ),
             (offline, CONFIG, "network"),
-            (respond(200, valid), Config("offline"), "not_configured"),
+            (respond(200, valid), Config(), "not_configured"),
         )
         for handler, config, cause in cases:
             with (
@@ -172,7 +171,6 @@ class OfficeKnowledgeTests(unittest.IsolatedAsyncioTestCase):
 
 class KnowledgeConfigTests(unittest.TestCase):
     BASE: ClassVar[dict[str, str]] = {
-        "OPENAI_API_KEY": "offline",
         "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "private-secret",
     }
 
@@ -225,7 +223,6 @@ class KnowledgeConfigTests(unittest.TestCase):
             patch.dict(
                 "os.environ",
                 {
-                    "OPENAI_API_KEY": "offline",
                     "ACUITY_PRODUCT_KNOWLEDGE_URL": "https://product.example/v1/agent/knowledge/search",
                 },
                 clear=True,

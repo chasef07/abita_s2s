@@ -16,7 +16,6 @@ class HandoffConfig:
 
 @dataclass(frozen=True)
 class Config:
-    openai_api_key: str = field(repr=False)
     knowledge_url: str | None = None
     product_secret: str | None = field(default=None, repr=False)
     middleware_url: str | None = None
@@ -55,9 +54,6 @@ def agent_name() -> str:
 
 
 def load_config() -> Config:
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not api_key:
-        raise ValueError("Missing required environment variable: OPENAI_API_KEY")
     deployment = os.environ.get("LIVEKIT_AGENT_DEPLOYMENT", "").strip()
     if deployment not in ("", "production", "staging"):
         raise ValueError("Unsupported backend deployment; configure staging explicitly")
@@ -156,7 +152,6 @@ def load_config() -> Config:
         else:
             handoff = HandoffConfig(handoff_url, product_secret, practice)
     return Config(
-        api_key,
         knowledge_url,
         product_secret,
         middleware_url,
