@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/chasef07/abita_s2s/compare/v0.32.3...v0.33.0) (2026-12-02)
+
+
+### Features
+
+* **voice:** run GPT-Live through LiveKit Inference ([#316](https://github.com/chasef07/abita_s2s/issues/316)) ([8bcfb0c](https://github.com/chasef07/abita_s2s/commit/8bcfb0c3a3d0da6bca5ed98bd7b795624709e27d))
+
 ## [0.32.3](https://github.com/chasef07/abita_s2s/compare/v0.32.2...v0.32.3) (2026-11-27)
 
 
