@@ -11,7 +11,6 @@ from livekit.plugins.openai.realtime import GPTLiveSession
 from abita_s2s.config import Config
 from abita_s2s.model_config import CallModel, create_model
 from abita_s2s.prompt import load_prompt
-from abita_s2s.runtime.observability import ObservedGPTLiveSession
 
 
 async def idle(session):
@@ -105,5 +104,13 @@ class CallModelTests(unittest.IsolatedAsyncioTestCase):
         self.addAsyncCleanup(self.model.aclose)
         self.addAsyncCleanup(self.live.aclose)
 
-    async def test_each_session_is_traced(self):
-        self.assertIsInstance(self.live, ObservedGPTLiveSession)
+    async def test_each_session_feeds_the_backend_tracker(self):
+        self.live.emit(
+            "openai_server_event_received",
+            {
+                "type": "response.event",
+                "delegation_id": "d1",
+                "event": {"type": "response.created"},
+            },
+        )
+        self.assertEqual(self.model.backend.running, {"d1"})
