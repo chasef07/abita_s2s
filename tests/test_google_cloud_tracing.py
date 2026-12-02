@@ -85,7 +85,7 @@ class GoogleCloudTracingTests(unittest.TestCase):
             provider = install.call_args.args[0]
             try:
                 provider.add_span_processor(SimpleSpanProcessor(livekit))
-                with tracer.start_as_current_span("gpt_live.protocol") as span:
+                with tracer.start_as_current_span("llm_request") as span:
                     span.set_attribute("lk.session_id", "live_test")
                     span.set_attribute("lk.pii.openai_content", "conversation")
                 self.assertTrue(processor.force_flush())

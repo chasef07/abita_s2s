@@ -24,14 +24,17 @@ class BackendResponses:
 
     def follow(self, live: GPTLiveSession) -> None:
         live.on("openai_server_event_received", self.record)
+        live.on("delegation_created", self.delegation_created)
         live.on("input_speech_started", self.caller_turn)
+
+    def delegation_created(self, _event: object = None) -> None:
+        if not self.running:
+            self.request_started()
 
     def record(self, event: dict) -> None:
         kind = event.get("type")
         if kind == "session.started":
             self.running.clear()
-        if kind == "session.delegation.created" and not self.running:
-            self.request_started()
         if kind != "response.event":
             return
         inner = event.get("event", {}).get("type")

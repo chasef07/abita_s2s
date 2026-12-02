@@ -7,7 +7,6 @@ from livekit.plugins.openai.realtime import GPTLiveModel, GPTLiveSession
 from abita_s2s.config import Config
 from abita_s2s.offices import EASTERN
 from abita_s2s.prompt import thinker_instructions
-from abita_s2s.runtime.observability import ObservedGPTLiveSession
 from abita_s2s.runtime.silence import BackendResponses
 
 SPEAKER_MODEL = "gpt-live-1.1"
@@ -17,14 +16,14 @@ THINKER_REASONING_EFFORT = "high"
 
 
 class CallModel(GPTLiveModel):
-    """GPT-Live that traces each session and feeds it to the call's backend tracker."""
+    """GPT-Live that feeds each session to the call's backend tracker."""
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.backend = BackendResponses()
 
     def session(self) -> GPTLiveSession:
-        live = ObservedGPTLiveSession(self)
+        live = super().session()
         self.backend.follow(live)
         return live
 

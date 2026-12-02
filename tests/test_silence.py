@@ -106,17 +106,17 @@ class BackendResponsesTests(unittest.TestCase):
 
     def test_caller_turn_counts_until_the_next_request_not_a_continuation(self):
         backend = BackendResponses()
-        backend.record({"type": "session.delegation.created"})
+        backend.delegation_created()
         backend.record(backend_event("response.created", "d1"))
         self.assertFalse(backend.caller_spoke_since_request)
         backend.caller_turn()
         backend.record(backend_event("response.completed", "d1"))
         backend.record(backend_event("response.created", "d1"))
         self.assertTrue(backend.caller_spoke_since_request)
-        backend.record({"type": "session.delegation.created"})
+        backend.delegation_created()
         self.assertTrue(backend.caller_spoke_since_request)
         backend.record(backend_event("response.completed", "d1"))
-        backend.record({"type": "session.delegation.created"})
+        backend.delegation_created()
         self.assertFalse(backend.caller_spoke_since_request)
         backend.caller_turn()
         backend.request_started()
@@ -142,6 +142,11 @@ class BackendCallerTurnTests(unittest.IsolatedAsyncioTestCase):
     def receive(self, event):
         self.live.emit("openai_server_event_received", event)
         self.live._handle_event(event)
+
+    def test_livekit_delegation_starts_a_new_request(self):
+        self.backend.caller_turn()
+        self.receive({"type": "session.delegation.created", "delegation": {"id": "d1"}})
+        self.assertFalse(self.backend.caller_spoke_since_request)
 
     def test_caller_speech_counts_as_a_turn(self):
         self.backend.request_started()
