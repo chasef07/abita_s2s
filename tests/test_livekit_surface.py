@@ -8,11 +8,11 @@ import textwrap
 import unittest
 from unittest.mock import patch
 
-from livekit.plugins.openai.realtime import GPTLiveModel, GPTLiveSession
+from livekit.agents.inference.realtime import DuplexModel, DuplexSession
 
 import abita_s2s.runtime
 
-UPSTREAM = inspect.getsourcefile(GPTLiveSession)
+UPSTREAM = inspect.getsourcefile(DuplexSession.__mro__[1])
 MODULES = [
     importlib.import_module(f"abita_s2s.runtime.{module.name}")
     for module in pkgutil.iter_modules(abita_s2s.runtime.__path__)
@@ -45,9 +45,11 @@ async def idle(session):
 class LiveKitSurfaceTests(unittest.IsolatedAsyncioTestCase):
     async def test_livekit_reports_each_backend_response_for_tracing(self):
         """LiveKit traces the thinker only through this private event; we no longer do."""
-        with patch.object(GPTLiveSession, "_main_task", idle):
-            model = GPTLiveModel(api_key="offline")
-            live = GPTLiveSession(model)
+        with patch.object(DuplexSession, "_main_task", idle):
+            model = DuplexModel(
+                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+            )
+            live = DuplexSession(model)
         self.addAsyncCleanup(model.aclose)
         self.addAsyncCleanup(live.aclose)
         reports = []
@@ -74,9 +76,11 @@ class LiveKitSurfaceTests(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_each_private_member_read_exists_on_a_live_session(self):
-        with patch.object(GPTLiveSession, "_main_task", idle):
-            model = GPTLiveModel(api_key="offline")
-            live = GPTLiveSession(model)
+        with patch.object(DuplexSession, "_main_task", idle):
+            model = DuplexModel(
+                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+            )
+            live = DuplexSession(model)
         self.addAsyncCleanup(model.aclose)
         self.addAsyncCleanup(live.aclose)
         readers = [
@@ -90,7 +94,7 @@ class LiveKitSurfaceTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(reader=reader.__name__, name=name):
                     self.assertTrue(
                         hasattr(live, name),
-                        f"GPTLiveSession.{name}, read by {reader.__module__}."
+                        f"DuplexSession.{name}, read by {reader.__module__}."
                         f"{reader.__name__}, is gone from {UPSTREAM}; re-diff it",
                     )
 

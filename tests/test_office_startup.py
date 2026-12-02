@@ -42,11 +42,11 @@ class OfficeRoutingTests(unittest.TestCase):
     ):
         with tempfile.TemporaryDirectory() as directory:
             Path(directory, ".env.local").write_text(
-                "OPENAI_API_KEY=offline-file-key\nABITA_DOTENV_PROBE=from-file\n"
+                "LIVEKIT_API_KEY=offline-file-key\nABITA_DOTENV_PROBE=from-file\n"
             )
             env = {
                 **{k: v for k, v in os.environ.items() if k != "ABITA_DOTENV_PROBE"},
-                "OPENAI_API_KEY": "offline-exported-key",
+                "LIVEKIT_API_KEY": "offline-exported-key",
             }
             result = subprocess.run(
                 [
@@ -54,7 +54,7 @@ class OfficeRoutingTests(unittest.TestCase):
                     "-c",
                     "import abita_s2s.main; import os; "
                     "assert os.environ['ABITA_DOTENV_PROBE'] == 'from-file'; "
-                    "assert os.environ['OPENAI_API_KEY'] == 'offline-exported-key'",
+                    "assert os.environ['LIVEKIT_API_KEY'] == 'offline-exported-key'",
                 ],
                 cwd=directory,
                 env=env,
@@ -251,7 +251,7 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
             patch.dict("os.environ", env or {}, clear=True),
             patch(
                 "abita_s2s.runtime.session_startup.load_config",
-                return_value=config or Config("offline"),
+                return_value=config or Config(),
             ),
             patch(
                 "abita_s2s.runtime.session_startup.create_model",
@@ -274,13 +274,12 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         args = session.start.call_args.kwargs
         args["userdata"] = session_type.call_args.kwargs["userdata"]
         args["dependencies"] = agent_factory.call_args.args[0]
-        args["office_knowledge"] = create_model.call_args.args[1]
-        args["insurance_list"] = create_model.call_args.args[2]
+        args["office_knowledge"] = create_model.call_args.args[0]
+        args["insurance_list"] = create_model.call_args.args[1]
         return ctx, args
 
     async def test_office_knowledge_and_insurance_list_load_concurrently(self):
         config = Config(
-            "offline",
             product_secret="product-token",
             knowledge_url="https://product.test/v1/agent/knowledge/read",
             middleware_url="https://middleware.test",
@@ -335,7 +334,6 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_phone_lookup_starts_before_office_knowledge_returns(self):
         config = Config(
-            "offline",
             product_secret="product-token",
             knowledge_url="https://product.test/v1/agent/knowledge/read",
             middleware_url="https://middleware.test",
@@ -392,7 +390,6 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         self,
     ):
         config = Config(
-            "offline",
             product_secret="product-token",
             knowledge_url="https://product.test/v1/agent/knowledge/read",
         )
@@ -434,7 +431,6 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
                 "SANDBOX_AMD_API_TOKEN": "sandbox-token",
             },
             config=Config(
-                "offline",
                 product_secret="product-token",
                 knowledge_url="https://product.test/v1/agent/knowledge/read",
             ),
@@ -476,7 +472,7 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         for deployment, sandbox in ((None, False), ("staging", True)):
             with self.subTest(deployment=deployment):
                 _, args = await self.run_startup(
-                    False, config=Config("offline", deployment=deployment)
+                    False, config=Config(deployment=deployment)
                 )
                 self.assertIs(args["dependencies"].call_control.sandbox, sandbox)
 
@@ -494,7 +490,6 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
                 "SANDBOX_AMD_API_TOKEN": "sandbox-token",
             },
             config=Config(
-                "offline",
                 middleware_url="https://production.test",
                 middleware_token="production-token",
                 product_secret="product-token",
@@ -593,7 +588,7 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
             patch.dict("os.environ", {"ABITA_CONSOLE_OFFICE": "spring-hill"}),
             patch(
                 "abita_s2s.runtime.session_startup.load_config",
-                return_value=Config("offline"),
+                return_value=Config(),
             ),
             patch(
                 "abita_s2s.runtime.session_startup.httpx.AsyncClient",
@@ -674,7 +669,6 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
 
         client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
         config = Config(
-            "offline",
             product_secret="test",
             interaction_url="https://product.test/v1/ai/interactions",
         )
@@ -748,7 +742,6 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
 
         client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
         config = Config(
-            "offline",
             product_secret="test",
             interaction_url="https://product.test/v1/ai/interactions",
         )

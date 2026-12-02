@@ -22,7 +22,6 @@ from abita_s2s.records import Receipt
 from abita_s2s.staff_tasks import StaffTasks, _same_patient
 
 CONFIG = Config(
-    "offline",
     product_secret="test-secret",
     staff_tasks_url="https://product.example/v1/tasks",
 )
@@ -386,7 +385,7 @@ class StaffTaskTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("discard_staff_task", tools)
             self.assertEqual(owner.save(**NEED)["outcome"], "failed")
             self.assertEqual(requests, [])
-        async with self.setup_session(config=Config("offline")) as (
+        async with self.setup_session(config=Config()) as (
             session,
             agent,
             _,
@@ -531,7 +530,6 @@ class StaffTaskTests(unittest.IsolatedAsyncioTestCase):
 
     def test_product_configuration(self):
         env = {
-            "OPENAI_API_KEY": "offline",
             "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs",
             "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "test",
         }

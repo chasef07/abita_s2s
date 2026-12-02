@@ -51,9 +51,7 @@ SAME_PATIENT = (
     ),
 )
 
-CONFIG = Config(
-    "offline", middleware_url="https://middleware.test", middleware_token="test-auth"
-)
+CONFIG = Config(middleware_url="https://middleware.test", middleware_token="test-auth")
 
 
 def call_state(phone="+15555550101", office=SPRING_HILL):

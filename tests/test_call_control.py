@@ -95,7 +95,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
                         Product(
                             client,
                             Config(
-                                "offline",
                                 handoff=HandoffConfig(
                                     "https://product.test/v1/handoffs",
                                     "offline",
@@ -147,7 +146,7 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         self.addAsyncCleanup(self.client.aclose)
         self.control = CallControl(
             self.state,
-            Product(self.client, Config("offline")),
+            Product(self.client, Config()),
             self.room,
             self.sip,
             backend=BackendResponses(),
@@ -375,7 +374,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs",
                 "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
                 "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
@@ -418,7 +416,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs",
                 "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
                 "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
@@ -472,7 +469,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
             with patch.dict(
                 "os.environ",
                 {
-                    "OPENAI_API_KEY": "offline",
                     "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs",
                     "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
                     "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
@@ -499,7 +495,7 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
     async def test_sandbox_blocks_before_speech(self):
         with patch.dict(
             "os.environ",
-            {"OPENAI_API_KEY": "offline", "LIVEKIT_AGENT_DEPLOYMENT": "production"},
+            {"LIVEKIT_AGENT_DEPLOYMENT": "production"},
         ):
             self.assertEqual(load_config().deployment, "production")
         self.control.sandbox = True
@@ -562,7 +558,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs",
                 "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
                 "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",
@@ -589,7 +584,7 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         self.client.post = AsyncMock()
         with patch.dict(
             "os.environ",
-            {"OPENAI_API_KEY": "offline"},
+            {},
             clear=True,
         ):
             self.control.admission.product = Product(self.client, load_config())
@@ -610,7 +605,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "ACUITY_PRODUCT_HANDOFF_URL": "https://product.example/v1/handoffs",
                 "ABITA_EYE_GROUP_PRODUCT_PRACTICE_ID": "00000000-0000-4000-8000-000000000001",
                 "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "offline",

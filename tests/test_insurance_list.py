@@ -16,9 +16,7 @@ from abita_s2s.insurance_list import (
 from abita_s2s.integrations.registration_middleware import RegistrationMiddleware
 from abita_s2s.prompt import thinker_instructions
 
-CONFIG = Config(
-    "offline", middleware_url="https://middleware.test", middleware_token="test-auth"
-)
+CONFIG = Config(middleware_url="https://middleware.test", middleware_token="test-auth")
 STARTED = datetime(2026, 10, 8, 12, tzinfo=UTC)
 
 
@@ -328,7 +326,7 @@ class ReadTests(unittest.IsolatedAsyncioTestCase):
             (offline, CONFIG, "medical:network,routine_vision:network"),
             (
                 vision(200, valid),
-                Config("offline"),
+                Config(),
                 "medical:not_configured,routine_vision:not_configured",
             ),
         )

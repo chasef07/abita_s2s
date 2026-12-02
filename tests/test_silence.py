@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import call, patch
 
 from livekit.agents import AgentSession, UserStateChangedEvent
-from livekit.plugins.openai.realtime import GPTLiveModel, GPTLiveSession
+from livekit.agents.inference.realtime import DuplexModel, DuplexSession
 
 from abita_s2s.runtime.silence import (
     CHECK_IN,
@@ -30,7 +30,11 @@ def backend_event(kind, delegation_id="d1"):
 class SilenceCheckInTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.backend = BackendResponses()
-        self.session = AgentSession(llm=GPTLiveModel(api_key="offline"))
+        self.session = AgentSession(
+            llm=DuplexModel(
+                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+            )
+        )
         self.control = SimpleNamespace(leaving=False)
         check_in_on_silence(self.session, self.backend, self.control)
         self.reset = patch.object(self.session, "reset_away_timer").start()
@@ -131,9 +135,11 @@ class BackendResponsesTests(unittest.TestCase):
 
 class BackendCallerTurnTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        with patch.object(GPTLiveSession, "_main_task", idle):
-            model = GPTLiveModel(api_key="offline")
-            self.live = GPTLiveSession(model)
+        with patch.object(DuplexSession, "_main_task", idle):
+            model = DuplexModel(
+                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+            )
+            self.live = DuplexSession(model)
         self.addAsyncCleanup(model.aclose)
         self.addAsyncCleanup(self.live.aclose)
         self.backend = BackendResponses()

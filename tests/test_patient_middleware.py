@@ -120,7 +120,7 @@ class PatientMiddlewareTests(unittest.IsolatedAsyncioTestCase):
             self.fail("Unconfigured client made a request")
 
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            result = await PatientMiddleware(client, Config("offline")).resolve(
+            result = await PatientMiddleware(client, Config()).resolve(
                 ResolveRequest(office="spring-hill")
             )
         self.assertEqual(result.reason, "not_configured")
@@ -136,16 +136,13 @@ class PatientMiddlewareTests(unittest.IsolatedAsyncioTestCase):
             },
         ):
             with (
-                patch.dict(
-                    "os.environ", {"OPENAI_API_KEY": "offline", **env}, clear=True
-                ),
+                patch.dict("os.environ", env, clear=True),
                 self.assertRaises(ValueError),
             ):
                 load_config()
         with patch.dict(
             "os.environ",
             {
-                "OPENAI_API_KEY": "offline",
                 "AMD_API_URL": "http://localhost:8080",
                 "AMD_API_TOKEN": "secret",
             },
