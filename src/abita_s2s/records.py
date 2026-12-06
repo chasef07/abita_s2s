@@ -67,6 +67,7 @@ class Receipt(Record):
     insuranceCarrier: str | None = None
     insuranceCarrierId: str | None = None
     insuranceNote: str | None = None
+    badDebt: bool = False
     appointmentsStatus: Literal["found", "none", "error"]
     appointments: list[Appointment]
 

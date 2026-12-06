@@ -312,6 +312,35 @@ class SchedulingTests(unittest.IsolatedAsyncioTestCase):
                         body,
                     )
 
+    async def test_bad_debt_patient_cannot_book_or_move(self):
+        for move in (False, True):
+            with self.subTest(move=move):
+                state = call_state(None)
+                verified(
+                    state,
+                    badDebt=True,
+                    appointmentsStatus="found",
+                    appointments=[appointment()],
+                )
+                owner, requests = self.owner([inventory()], state=state)
+                old_ref = owner.appointments()[0]["appointmentRef"]
+                ref = await self.slots(
+                    owner, **({"rescheduleAppointmentRef": old_ref} if move else {})
+                )
+                if move:
+                    result = await self.tool(
+                        owner,
+                        "reschedule_appointment",
+                        oldAppointmentRef=old_ref,
+                        appointmentSlotRef=ref,
+                        readBack=True,
+                    )
+                else:
+                    result = await self.book(owner, ref)
+                self.assertTrue(result.startswith("blocked:"), result)
+                self.assertIn("(786) 446-8333", result)
+                self.assertEqual(len(requests), 1)
+
     async def test_booking_sends_referring_doctor_contact_details(self):
         for extra, expected in (
             (

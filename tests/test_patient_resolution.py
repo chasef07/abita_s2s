@@ -142,6 +142,13 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
                 else:
                     self.assertNotIn("Staff note", answer)
 
+    async def test_resolution_tells_a_bad_debt_patient_to_call_billing(self):
+        for bad_debt in (True, False):
+            with self.subTest(bad_debt=bad_debt):
+                r, _ = self.resolver([receipt(badDebt=bad_debt)])
+                answer = (await r.resolve("Jane", "01/02/1980"))["answer"]
+                self.assertEqual("(786) 446-8333" in answer, bad_debt)
+
     def icare_state(self):
         state = call_state()
         state.plans = OfficePlans.model_validate(
