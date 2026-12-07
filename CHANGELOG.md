@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.1](https://github.com/chasef07/abita_s2s/compare/v0.33.0...v0.33.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **scheduling:** refuse to book bad-debt patients and give the billing number ([#318](https://github.com/chasef07/abita_s2s/issues/318)) ([dcc4f57](https://github.com/chasef07/abita_s2s/commit/dcc4f57050da23ac267ddb609691997b5d216f84))
+
 ## [0.33.0](https://github.com/chasef07/abita_s2s/compare/v0.32.3...v0.33.0) (2026-12-02)
 
 
