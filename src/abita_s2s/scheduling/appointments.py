@@ -14,7 +14,7 @@ from abita_s2s.call_record import (
     WritePlan,
     WriteSettled,
 )
-from abita_s2s.identity import PatientResolver
+from abita_s2s.identity import BAD_DEBT, PatientResolver
 from abita_s2s.integrations.scheduling_http import (
     Booking,
     Cancellation,
@@ -525,6 +525,8 @@ class Scheduling:
         referrers: tuple[str | None, str | None, str | None] = (None, None, None),
     ) -> Request | dict:
         """Check the offer behind a new visit or a move, then ready its one request."""
+        if p.badDebt:
+            return reply("blocked", "blocked: " + BAD_DEBT)
         offered = self._offers.get(ref)
         if not offered:
             return reply(
