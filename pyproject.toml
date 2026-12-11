@@ -9,7 +9,7 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.29.0,<1",
-    "livekit-agents>=1.9.1,<2",
+    "livekit-agents>=1.9.2,<2",
     "metaphone>=0.6,<1",
     "pydantic>=2.14.4,<3",
     "python-dotenv>=1.2.4",
@@ -20,13 +20,13 @@ dependencies = [
 abita-s2s = "abita_s2s.main:main"
 
 [build-system]
-requires = ["uv_build==0.13.12"]
+requires = ["uv_build==0.13.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "basedpyright==1.40.2",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
 ]
 
 [tool.ruff.lint]

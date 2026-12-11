@@ -367,7 +367,7 @@ class DeployTests(unittest.TestCase):
         self.calls.append(args)
         return json.dumps(self.status if args[0] == "status" else self.versions)
 
-    def test_config_path_is_relative_for_livekit_cli(self):
+    def test_cli_uses_api_keys_and_a_relative_config(self):
         config = Path("livekit.toml").resolve()
         with (
             patch.object(deploy, "target", return_value="CA_python"),
@@ -378,7 +378,14 @@ class DeployTests(unittest.TestCase):
             client = deploy.LiveKit(config)
             client.command("deploy", ".")
         run.assert_called_with(
-            "lk", "--config", "livekit.toml", "--yes", "agent", "deploy", "."
+            "lk",
+            "--legacy-auth",
+            "--config",
+            "livekit.toml",
+            "--yes",
+            "agent",
+            "deploy",
+            ".",
         )
 
     def test_observed_version_and_attributes_must_all_match(self):

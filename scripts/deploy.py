@@ -17,7 +17,7 @@ from release import component_files, component_version, digest
 
 from abita_s2s.release import COMPONENTS, checksums, content_digest
 
-LK_VERSION = "2.20.1"
+LK_VERSION = "3.0.0"
 KEYS = (
     "agent_version",
     "git_commit",
@@ -98,7 +98,13 @@ def validate_release(directory: Path, commit: str):
 class LiveKit:
     def __init__(self, config):
         self.agent = target(config)
-        self.prefix = ["lk", "--config", os.path.relpath(config.resolve()), "--yes"]
+        self.prefix = [
+            "lk",
+            "--legacy-auth",
+            "--config",
+            os.path.relpath(config.resolve()),
+            "--yes",
+        ]
         if run("lk", "--version") != f"lk version {LK_VERSION}":
             raise ValueError(f"LiveKit CLI {LK_VERSION} is required")
 
