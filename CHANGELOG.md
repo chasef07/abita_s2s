@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.2](https://github.com/chasef07/abita_s2s/compare/v0.33.1...v0.33.2) (2026-12-11)
+
+
+### Miscellaneous Chores
+
+* release 0.33.2 ([2aa7b0a](https://github.com/chasef07/abita_s2s/commit/2aa7b0af970c11b4a2d2339526e1181b6b48a6cf))
+
 ## [0.33.1](https://github.com/chasef07/abita_s2s/compare/v0.33.0...v0.33.1) (2026-12-07)
 
 
