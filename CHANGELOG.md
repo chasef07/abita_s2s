@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.4](https://github.com/chasef07/abita_s2s/compare/v0.33.3...v0.33.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **prompts:** ask who referred a charted patient with no completed visit ([#324](https://github.com/chasef07/abita_s2s/issues/324)) ([911caf3](https://github.com/chasef07/abita_s2s/commit/911caf365ec54d063a642e25e4ee50fa102ece4d))
+
 ## [0.33.3](https://github.com/chasef07/abita_s2s/compare/v0.33.2...v0.33.3) (2026-12-14)
 
 
