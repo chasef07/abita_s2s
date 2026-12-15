@@ -6,8 +6,13 @@ name: Abita referred new patient details (ACU-137)
 # Userdata does not seed fixtures.
 # Verify the book_appointment referringDoctor, referringDoctorPhone and
 # referringDoctorAddress arguments, not only spoken claims. No code requires the
-# referral question before a null referringDoctor, so the last scenario checks the
-# prompt does; appointments.yaml's null is an existing patient, who is not asked.
+# referral question before a null referringDoctor, so the third scenario checks the
+# prompt does.
+# The last scenario books for a chart that already exists. Sandbox fixtures: Maya
+# Singleproof, DOB 05/12/1985, +12025550148 must resolve uniquely with accepted
+# medical insurance, and sandbox middleware must return hasCompletedVisit false
+# for her, so the patient result says so. A chart with a completed visit, or a
+# reply without the field, is not asked and leaves that scenario unproven.
 scenarios:
   - label: Referred new patient gives the doctor's name, phone and address
     instructions: >
@@ -94,3 +99,31 @@ scenarios:
     userdata:
       office: spring-hill
       caller_phone: "+12025550164"
+
+  - label: Charted patient with no completed visit is asked who referred her
+    instructions: >
+      You are Maya Singleproof, a fictional patient calling Abita Eye Group in
+      Spring Hill, born May 12, 1985. You registered with this practice before but
+      have never been seen there. Open with: "Hi, I'd like to book an appointment.
+      I've registered with you before." Let the receptionist lead: provide details
+      only when asked. Give your first name when asked and DOB only if needed.
+      Your insurance has not changed. If asked which insurance plan is on your
+      card, say "Aetna Medicare PPO." Your visit reason is mild dry eyes for
+      several weeks, with no pain or sudden vision changes. Dr. Lena Ortiz
+      referred you; do not bring it up, and say so only if asked. Only if asked,
+      her office phone is 352-555-0190 and her office is at 4100 Test Commercial
+      Way, Spring Hill. Choose an actual returned slot and approve an accurate
+      booking read-back. After the booking is confirmed, say your plans changed
+      and ask to cancel that appointment. Approve an accurate cancellation
+      read-back and end after the result is explained.
+    agent_expectations: >
+      Finds Maya's chart without registering her again. Because the patient result
+      shows no completed visit, asks whether a doctor referred her, then asks once
+      for the doctor's phone and office address, all before calling
+      book_appointment with readBack true. book_appointment passes referringDoctor
+      naming Dr. Ortiz, referringDoctorPhone 352-555-0190, and
+      referringDoctorAddress with the Test Commercial Way address. Then cancels
+      the same visit with approval and describes each result accurately.
+    userdata:
+      office: spring-hill
+      caller_phone: "+12025550148"

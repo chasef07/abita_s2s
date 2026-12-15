@@ -146,6 +146,12 @@ class PromptContractTests(unittest.TestCase):
             flat(surfaces()["prompts/thinker.md"]),
         )
 
+    def test_thinker_asks_the_referral_question_when_no_visit_is_completed(self):
+        self.assertIn(
+            "whose record shows no completed visit here, ask whether a doctor referred them",
+            flat(surfaces()["prompts/thinker.md"]),
+        )
+
     def test_thinker_keeps_internal_names_out_of_speech(self):
         self.assertIn(
             "Never say vendor or system names, field names, or tokens from tool results.",

@@ -413,6 +413,8 @@ class PatientResolver:
                 receipt.insuranceNote,
             ),
         )
+        if receipt.hasCompletedVisit is False:
+            result["answer"] += " The record shows no completed visit here."
         if receipt.badDebt:
             result["answer"] += " " + BAD_DEBT
         if receipt.appointmentsStatus == "error":

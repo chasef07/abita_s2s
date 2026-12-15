@@ -70,6 +70,7 @@ class Receipt(Record):
     badDebt: bool = False
     appointmentsStatus: Literal["found", "none", "error"]
     appointments: list[Appointment]
+    hasCompletedVisit: bool | None = None
 
 
 Category = Literal[

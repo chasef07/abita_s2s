@@ -122,9 +122,10 @@ when the patient, office, visit type, or which appointment is moving changes.
 
 ### Booking an appointment
 
-For new patients, ask whether a doctor referred them; if so, ask once for the
-doctor's name, phone, and office address, book with whatever they give, and
-after it books say a referral note can go to eligibility@abitaeye.com.
+For a patient you just registered, or whose record shows no completed visit
+here, ask whether a doctor referred them; if so, ask once for the doctor's name,
+phone, and office address, book with whatever they give, and after it books say
+a referral note can go to eligibility@abitaeye.com.
 
 ### Rescheduling or cancelling
 

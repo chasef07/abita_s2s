@@ -149,6 +149,17 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
                 answer = (await r.resolve("Jane", "01/02/1980"))["answer"]
                 self.assertEqual("(786) 446-8333" in answer, bad_debt)
 
+    async def test_resolution_says_when_the_patient_has_no_completed_visit(self):
+        for fields, shown in (
+            ({"hasCompletedVisit": False}, True),
+            ({"hasCompletedVisit": True}, False),
+            ({}, False),
+        ):
+            with self.subTest(fields=fields):
+                r, _ = self.resolver([receipt(**fields)])
+                answer = (await r.resolve("Jane", "01/02/1980"))["answer"]
+                self.assertEqual("no completed visit here" in answer, shown)
+
     def icare_state(self):
         state = call_state()
         state.plans = OfficePlans.model_validate(
