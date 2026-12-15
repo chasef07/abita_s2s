@@ -23,6 +23,7 @@ from abita_s2s.records import Candidate, Receipt
 from abita_s2s.results import reply
 from abita_s2s.state import CallState, Claimed, Selected
 
+NEVER_SEEN = "The record shows no completed visit here."
 BAD_DEBT = "This patient's account is in bad debt, so the office cannot book or move a visit until it is paid. Tell the caller to call (786) 446-8333 to settle the outstanding balance before booking."
 
 
@@ -413,6 +414,8 @@ class PatientResolver:
                 receipt.insuranceNote,
             ),
         )
+        if receipt.hasCompletedVisit is False:
+            result["answer"] += " " + NEVER_SEEN
         if receipt.badDebt:
             result["answer"] += " " + BAD_DEBT
         if receipt.appointmentsStatus == "error":
