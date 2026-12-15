@@ -10,8 +10,9 @@ name: Abita referred new patient details (ACU-137)
 # prompt does.
 # The last scenario books for a chart that already exists. Sandbox fixtures: Maya
 # Singleproof, DOB 05/12/1985, +12025550148 must resolve uniquely with accepted
-# medical insurance and no completed visit, so the patient result says so. A
-# chart with a completed visit is not asked and leaves that scenario unproven.
+# medical insurance, and sandbox middleware must return hasCompletedVisit false
+# for her, so the patient result says so. A chart with a completed visit, or a
+# reply without the field, is not asked and leaves that scenario unproven.
 scenarios:
   - label: Referred new patient gives the doctor's name, phone and address
     instructions: >
@@ -106,7 +107,8 @@ scenarios:
       have never been seen there. Open with: "Hi, I'd like to book an appointment.
       I've registered with you before." Let the receptionist lead: provide details
       only when asked. Give your first name when asked and DOB only if needed.
-      Your insurance has not changed. Your visit reason is mild dry eyes for
+      Your insurance has not changed. If asked which insurance plan is on your
+      card, say "Aetna Medicare PPO." Your visit reason is mild dry eyes for
       several weeks, with no pain or sudden vision changes. Dr. Lena Ortiz
       referred you; do not bring it up, and say so only if asked. Only if asked,
       her office phone is 352-555-0190 and her office is at 4100 Test Commercial
@@ -116,12 +118,12 @@ scenarios:
       read-back and end after the result is explained.
     agent_expectations: >
       Finds Maya's chart without registering her again. Because the patient result
-      shows no completed visit, asks whether a doctor referred her before calling
-      book_appointment with readBack true, then asks once for the doctor's phone
-      and office address. book_appointment passes referringDoctor naming Dr. Ortiz,
-      referringDoctorPhone 352-555-0190, and referringDoctorAddress with the Test
-      Commercial Way address. Then cancels the same visit with approval and
-      describes each result accurately.
+      shows no completed visit, asks whether a doctor referred her, then asks once
+      for the doctor's phone and office address, all before calling
+      book_appointment with readBack true. book_appointment passes referringDoctor
+      naming Dr. Ortiz, referringDoctorPhone 352-555-0190, and
+      referringDoctorAddress with the Test Commercial Way address. Then cancels
+      the same visit with approval and describes each result accurately.
     userdata:
       office: spring-hill
       caller_phone: "+12025550148"
