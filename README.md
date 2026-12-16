@@ -14,7 +14,7 @@ Each noun has one place in the tree and one job at runtime.
 | Noun | Place | Job |
 | --- | --- | --- |
 | **Tool** | `tools/<name>.py`, `tools/registry.py` | What the model can call. Binds to the call, delegates, formats the answer. The registry wires owners to tools. |
-| **Owner** | `<name>.py` (`identity`, `insurance`, `scheduling`, `staff_tasks`, `call_control`, `handoff`, `knowledge`) | Per-call state and its rules. The one writer of its slice of `CallState`. |
+| **Owner** | `<name>.py` (`identity`, `insurance`, `staff_tasks`, `call_control`, `handoff`, `knowledge`), `scheduling/` | Per-call state and its rules. The one writer of its slice of `CallState`. |
 | **Record** | `records.py`, `*_contract.py`, `state.py`, `results.py` | Typed shapes every layer shares: wire records, contracts, call state, tool results. |
 | **Integration** | `integrations/<name>.py` | Authenticated middleware HTTP: deadlines, retries, response validation. |
 | **Runtime** | `main.py`, `agent.py`, `runtime/` | Starts the call, builds its owners, reports and evaluates it, shuts down. |
@@ -67,7 +67,7 @@ in their named owner.
 ```mermaid
 flowchart LR
   tool["<b>Tool</b><br/>tools/scheduling.py<br/>bind · format"]
-  owner["<b>Owner</b><br/>scheduling.py<br/>state · fences · receipts"]
+  owner["<b>Owner</b><br/>scheduling/<br/>state · fences · receipts"]
   record["<b>Record</b><br/>scheduling_http records<br/>typed results + failures"]
   integration["<b>Integration</b><br/>integrations/scheduling_http.py<br/>deadline · validation"]
   tool <--> owner <--> record <--> integration

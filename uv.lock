@@ -11,12 +11,18 @@ name = "abita-s2s"
 version = "0.33.4"
 source = { editable = "." }
 dependencies = [
+    { name = "anyio" },
+    { name = "httpcore" },
     { name = "httpx" },
     { name = "livekit-agents" },
     { name = "metaphone" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+    { name = "opentelemetry-sdk" },
+    { name = "protobuf" },
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "rapidfuzz" },
+    { name = "requests" },
 ]
 
 [package.dev-dependencies]
@@ -27,12 +33,18 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "anyio", specifier = ">=4,<5" },
+    { name = "httpcore", specifier = ">=1,<2" },
     { name = "httpx", specifier = ">=0.29.0,<1" },
     { name = "livekit-agents", specifier = ">=1.9.3,<2" },
     { name = "metaphone", specifier = ">=0.6,<1" },
+    { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.45,<2" },
+    { name = "opentelemetry-sdk", specifier = ">=1.45,<2" },
+    { name = "protobuf", specifier = ">=7,<8" },
     { name = "pydantic", specifier = ">=2.14.4,<3" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "rapidfuzz", specifier = ">=3,<4" },
+    { name = "requests", specifier = ">=2,<3" },
 ]
 
 [package.metadata.requires-dev]

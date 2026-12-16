@@ -109,6 +109,32 @@ class GoogleCloudTracingTests(unittest.TestCase):
                 set_tracer_provider(original)
                 provider.shutdown()
 
+    def test_traces_are_labelled_by_where_the_worker_runs(self):
+        for env, label in (
+            ({}, "development"),
+            ({"ABITA_S2S_DEPLOYED": "1"}, "production"),
+            (
+                {"ABITA_S2S_DEPLOYED": "1", "LIVEKIT_AGENT_DEPLOYMENT": "staging"},
+                "staging",
+            ),
+        ):
+            with (
+                self.subTest(env=env),
+                patch(
+                    "abita_s2s.runtime.google_cloud_tracing.OTLPSpanExporter",
+                    return_value=InMemorySpanExporter(),
+                ),
+                patch(
+                    "abita_s2s.runtime.google_cloud_tracing.set_tracer_provider"
+                ) as install,
+            ):
+                setup_google_cloud_tracing({**ENV, **env})
+                provider = install.call_args.args[0]
+                self.addCleanup(provider.shutdown)
+                self.assertEqual(
+                    provider.resource.attributes["deployment.environment.name"], label
+                )
+
     def test_real_otlp_export_serializes_trace_for_authenticated_collector(self):
         from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import (
             ExportTraceServiceRequest,

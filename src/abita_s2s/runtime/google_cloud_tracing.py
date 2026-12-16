@@ -85,7 +85,7 @@ def setup_google_cloud_tracing(env=None):
                 ).strip()
                 or (
                     "production"
-                    if env.get("NODE_ENV") == "production"
+                    if env.get("ABITA_S2S_DEPLOYED") == "1"
                     else "development"
                 ),
             }
