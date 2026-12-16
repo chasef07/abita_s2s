@@ -8,12 +8,18 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "anyio>=4,<5",
+    "httpcore>=1,<2",
     "httpx>=0.29.0,<1",
     "livekit-agents>=1.9.3,<2",
     "metaphone>=0.6,<1",
+    "opentelemetry-exporter-otlp-proto-http>=1.45,<2",
+    "opentelemetry-sdk>=1.45,<2",
+    "protobuf>=7,<8",
     "pydantic>=2.14.4,<3",
     "python-dotenv>=1.2.4",
     "rapidfuzz>=3,<4",
+    "requests>=2,<3",
 ]
 
 [project.scripts]
