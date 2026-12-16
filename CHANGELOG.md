@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.33.5](https://github.com/chasef07/abita_s2s/compare/v0.33.4...v0.33.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **evaluation:** seat Baseten elephant-1 and Perplexity pplx-decider-v1.3 jurors ([#326](https://github.com/chasef07/abita_s2s/issues/326)) ([f8d3846](https://github.com/chasef07/abita_s2s/commit/f8d3846aa95e2cd222b42f7aa1a6c58961470eaf))
+* **observability:** label deployed traces as production ([#328](https://github.com/chasef07/abita_s2s/issues/328)) ([7599201](https://github.com/chasef07/abita_s2s/commit/75992017fc1a608e3d656841fc790843980346cc))
+
 ## [0.33.4](https://github.com/chasef07/abita_s2s/compare/v0.33.3...v0.33.4) (2026-12-15)
 
 
