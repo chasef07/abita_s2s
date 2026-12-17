@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.7](https://github.com/chasef07/abita_s2s/compare/v0.33.6...v0.33.7) (2026-12-17)
+
+
+### Bug Fixes
+
+* **runtime:** guard away silence on leaving calls and simplify staging config ([#333](https://github.com/chasef07/abita_s2s/issues/333)) ([9be9dd6](https://github.com/chasef07/abita_s2s/commit/9be9dd6c6c8b93a5b2759da78be34d1a0d803360))
+
 ## [0.33.6](https://github.com/chasef07/abita_s2s/compare/v0.33.5...v0.33.6) (2026-12-17)
 
 
