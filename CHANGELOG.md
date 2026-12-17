@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.33.6](https://github.com/chasef07/abita_s2s/compare/v0.33.5...v0.33.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* **evaluation:** replace Elephant juror with Liquid d1.3-ultra ([#332](https://github.com/chasef07/abita_s2s/issues/332)) ([8e968bf](https://github.com/chasef07/abita_s2s/commit/8e968bf15bb8a209bb00e2cb94b8e5ce38922185))
+* **evaluation:** upgrade Jev juror to 1.16 ([#329](https://github.com/chasef07/abita_s2s/issues/329)) ([2e3a538](https://github.com/chasef07/abita_s2s/commit/2e3a538905ee34e9f13cb54ca784091078453ae5))
+
 ## [0.33.5](https://github.com/chasef07/abita_s2s/compare/v0.33.4...v0.33.5) (2026-12-16)
 
 
