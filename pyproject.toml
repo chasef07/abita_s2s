@@ -11,14 +11,14 @@ dependencies = [
     "anyio>=4,<5",
     "httpcore>=1,<2",
     "httpx>=0.29.0,<1",
-    "livekit-agents>=1.9.4,<2",
+    "livekit-agents>=1.9.5,<2",
     "metaphone>=0.6,<1",
     "opentelemetry-exporter-otlp-proto-http>=1.45,<2",
     "opentelemetry-sdk>=1.45,<2",
     "protobuf>=7,<8",
     "pydantic>=2.14.4,<3",
     "python-dotenv>=1.2.4",
-    "rapidfuzz>=3,<4",
+    "rapidfuzz>=4,<5",
     "requests>=2,<3",
 ]
 
@@ -26,13 +26,13 @@ dependencies = [
 abita-s2s = "abita_s2s.main:main"
 
 [build-system]
-requires = ["uv_build==0.13.17"]
+requires = ["uv_build==0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "basedpyright==1.40.2",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
 ]
 
 [tool.ruff.lint]
