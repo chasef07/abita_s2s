@@ -13,7 +13,7 @@ from pathlib import Path
 from abita_s2s.prompt import PROMPTS_DIR
 
 JURORS = (
-    "typesafe/jev-1.14",
+    "typesafe/jev-1.16",
     "perplexity/pplx-decider-v1.3:free",
     "baseten/elephant-1",
 )
