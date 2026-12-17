@@ -139,4 +139,4 @@ class InferenceRouteTests(unittest.IsolatedAsyncioTestCase):
 
     def test_config_loads_without_an_openai_key(self):
         with patch.dict(os.environ, {}, clear=True):
-            self.assertIsNone(load_config().deployment)
+            self.assertFalse(load_config().staging)

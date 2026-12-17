@@ -87,6 +87,14 @@ class SilenceCheckInTests(unittest.IsolatedAsyncioTestCase):
             self.backend.record(backend_event(kind))
         self.reply.assert_not_called()
 
+    def test_away_stays_quiet_for_a_leaving_call(self):
+        self.control.leaving = True
+        self.user("away")
+        self.backend.record(backend_event("response.created"))
+        self.user("away")
+        self.reply.assert_not_called()
+        self.reset.assert_not_called()
+
     def test_failure_stays_quiet_for_app_started_or_other_work_or_a_leaving_call(self):
         self.backend.record(backend_event("response.created", None))
         self.backend.record(backend_event("response.failed", None))

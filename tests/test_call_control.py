@@ -497,7 +497,7 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
             "os.environ",
             {"LIVEKIT_AGENT_DEPLOYMENT": "production"},
         ):
-            self.assertEqual(load_config().deployment, "production")
+            self.assertFalse(load_config().staging)
         self.control.sandbox = True
         self.assertEqual(
             (await self.run_tool("transfer_call")).split(":", 1)[0], "blocked"
