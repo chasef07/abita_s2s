@@ -15,7 +15,7 @@ from abita_s2s.prompt import PROMPTS_DIR
 JURORS = (
     "typesafe/jev-1.16",
     "perplexity/pplx-decider-v1.3:free",
-    "baseten/elephant-1",
+    "liquid/d1.3-ultra",
 )
 
 JUDGES = {
