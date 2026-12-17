@@ -65,7 +65,7 @@ def check_in_on_silence(
         nonlocal still_working
         if event.new_state == "speaking":
             still_working = 0
-        if event.new_state != "away":
+        if event.new_state != "away" or control.leaving:
             return
         if backend.running and still_working < STILL_WORKING_LINES:
             still_working += 1

@@ -23,7 +23,7 @@ class Config:
     staff_tasks_url: str | None = None
     interaction_url: str | None = None
     handoff: HandoffConfig | None = None
-    deployment: str | None = None
+    staging: bool = False
     openrouter_key: str | None = field(default=None, repr=False)
 
 
@@ -57,6 +57,7 @@ def load_config() -> Config:
     deployment = os.environ.get("LIVEKIT_AGENT_DEPLOYMENT", "").strip()
     if deployment not in ("", "production", "staging"):
         raise ValueError("Unsupported backend deployment; configure staging explicitly")
+    staging = deployment == "staging"
     backend_keys = (
         "ACUITY_PRODUCT_KNOWLEDGE_URL",
         "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET",
@@ -66,7 +67,7 @@ def load_config() -> Config:
     )
 
     def backend(key: str, default: str = "") -> str:
-        if deployment == "staging":
+        if staging:
             value = os.environ.get("STAGING_" + key, "").strip()
             if not value:
                 raise ValueError(
@@ -79,7 +80,7 @@ def load_config() -> Config:
             return value
         return os.environ.get(key, default)
 
-    if deployment == "staging":
+    if staging:
         for key in backend_keys:
             backend(key)
     knowledge_url = backend("ACUITY_PRODUCT_KNOWLEDGE_URL", "").strip() or None
@@ -123,7 +124,7 @@ def load_config() -> Config:
         if not _is_service_url(url) or url.query or url.fragment:
             raise ValueError("AMD_API_URL must use HTTPS (HTTP only on loopback)")
     interaction_url = None
-    if not deployment:
+    if not staging:
         interaction_url = (
             os.environ.get("ACUITY_PRODUCT_INTERACTION_URL", "").strip() or None
         )
@@ -159,6 +160,6 @@ def load_config() -> Config:
         staff_tasks_url,
         interaction_url,
         handoff,
-        deployment or None,
+        staging,
         os.environ.get("OPENROUTER_API_KEY", "").strip() or None,
     )

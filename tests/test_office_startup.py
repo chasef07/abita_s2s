@@ -468,13 +468,11 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("/api/insurance/plans", [r.url.path for r in requests])
         self.assertEqual(args["userdata"].plans.medical[0].planId, "aetna-hmo")
 
-    async def test_named_deployment_sandboxes_call_control(self):
-        for deployment, sandbox in ((None, False), ("staging", True)):
-            with self.subTest(deployment=deployment):
-                _, args = await self.run_startup(
-                    False, config=Config(deployment=deployment)
-                )
-                self.assertIs(args["dependencies"].call_control.sandbox, sandbox)
+    async def test_staging_deployment_sandboxes_call_control(self):
+        for staging in (False, True):
+            with self.subTest(staging=staging):
+                _, args = await self.run_startup(False, config=Config(staging=staging))
+                self.assertIs(args["dependencies"].call_control.sandbox, staging)
 
     async def test_simulation_uses_sandbox_and_non_sip_participant(self):
         sim = SimpleNamespace(

@@ -700,7 +700,22 @@ class ReportingConfigTests(unittest.TestCase):
         ):
             load_config()
 
-    def test_named_deployments_do_not_ingest_simulations(self):
+    def test_staging_does_not_ingest_interactions_while_production_does(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "ACUITY_PRODUCT_INTERACTION_URL": "https://production.test/v1/ai/interactions",
+                "ABITA_EYE_GROUP_PRODUCT_SERVICE_SECRET": "prod-secret",
+                "LIVEKIT_AGENT_DEPLOYMENT": "production",
+            },
+            clear=True,
+        ):
+            config = load_config()
+            self.assertFalse(config.staging)
+            self.assertEqual(
+                config.interaction_url,
+                "https://production.test/v1/ai/interactions",
+            )
         with patch.dict(
             "os.environ",
             {
@@ -714,4 +729,6 @@ class ReportingConfigTests(unittest.TestCase):
             },
             clear=True,
         ):
-            self.assertIsNone(load_config().interaction_url)
+            config = load_config()
+            self.assertTrue(config.staging)
+            self.assertIsNone(config.interaction_url)

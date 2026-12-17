@@ -307,7 +307,7 @@ async def start_voice_call(ctx: JobContext, *, simulation=None) -> None:
             product,
             ctx.room,
             sip_api.sip if sip_api else None,
-            sandbox=config.deployment is not None,
+            sandbox=config.staging,
             simulation=simulation is not None,
             backend=model.backend,
         )
