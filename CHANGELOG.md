@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.8](https://github.com/chasef07/abita_s2s/compare/v0.33.7...v0.33.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* **greeting:** announce appointment system outage at call start ([#336](https://github.com/chasef07/abita_s2s/issues/336)) ([71de45f](https://github.com/chasef07/abita_s2s/commit/71de45f1384b6c953bc9e3c5da3dbdaf10139331))
+
 ## [0.33.7](https://github.com/chasef07/abita_s2s/compare/v0.33.6...v0.33.7) (2026-12-17)
 
 
