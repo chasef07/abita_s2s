@@ -148,6 +148,64 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(client.is_closed)
         await asyncio.gather(*(callback() for callback in callbacks))
 
+    async def test_sip_wait_timeout_shuts_down_cleanly(self):
+        room = Room()
+        shutdown = Mock()
+
+        async def absent(**_):
+            await asyncio.Event().wait()
+
+        ctx = SimpleNamespace(
+            is_fake_job=lambda: False,
+            connect=AsyncMock(),
+            room=room,
+            wait_for_participant=absent,
+            shutdown=shutdown,
+        )
+        with patch.object(startup, "SIP_WAIT_SECONDS", 0.01):
+            await startup.start_voice_call(ctx)
+        shutdown.assert_called_once_with(reason="caller_left_before_sip")
+        self.assertEqual(room.handlers, {})
+
+    async def test_caller_disconnect_before_session_start_shuts_down_cleanly(self):
+        callbacks = []
+        shutdown = Mock()
+        client = httpx.AsyncClient(
+            transport=httpx.MockTransport(lambda _: httpx.Response(500))
+        )
+        ctx = SimpleNamespace(
+            is_fake_job=lambda: True,
+            room=Mock(),
+            add_shutdown_callback=callbacks.append,
+            shutdown=shutdown,
+        )
+        session = SimpleNamespace(start=AsyncMock(), on=Mock())
+        generic = MagicMock()
+        generic.__getitem__.return_value = Mock(return_value=session)
+        with (
+            patch.dict(
+                "os.environ",
+                {"ABITA_CONSOLE_OFFICE": "spring-hill"},
+                clear=True,
+            ),
+            patch.object(startup, "AgentSession", generic),
+            patch.object(startup, "create_model"),
+            patch.object(startup.httpx, "AsyncClient", return_value=client),
+            patch.object(
+                startup,
+                "start_session",
+                AsyncMock(
+                    side_effect=startup.CallerLeftEarly(
+                        "Caller disconnected before session startup"
+                    )
+                ),
+            ),
+        ):
+            await startup.start_voice_call(ctx)
+        self.assertTrue(client.is_closed)
+        shutdown.assert_called_once_with(reason="caller_disconnected_before_startup")
+        await asyncio.gather(*(callback() for callback in callbacks))
+
     async def test_concurrent_sdk_cleanup_cancels_read_and_drains_accepted_http_write(
         self,
     ):

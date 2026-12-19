@@ -261,6 +261,11 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue((await self.tools.transfer_call(ctx)).startswith("ambiguous:"))
         self.assertTrue((await self.tools._end_call(ctx)).startswith("blocked:"))
         self.sip.transfer_sip_participant.assert_awaited_once()
+        ctx.session.generate_reply.assert_called_once_with(
+            instructions="In one short sentence, tell the caller you are transferring them to the office.",
+            tool_choice="none",
+            allow_interruptions=False,
+        )
         await self.control.aclose()
 
     async def test_structured_failure_and_ongoing_are_not_success(self):

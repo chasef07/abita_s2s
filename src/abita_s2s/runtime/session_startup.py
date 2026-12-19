@@ -84,6 +84,10 @@ async def office_plans(
     return OfficePlans.model_validate(scenario)
 
 
+class CallerLeftEarly(RuntimeError):
+    """The caller disconnected or never joined before the session started."""
+
+
 async def wait_for_sip(ctx):
     disconnected, on_disconnect = _disconnect_signal()
     ctx.room.on("disconnected", on_disconnect)
@@ -96,7 +100,7 @@ async def wait_for_sip(ctx):
                 (participant, disconnected), return_when=asyncio.FIRST_COMPLETED
             )
             if disconnected in done or not ctx.room.isconnected():
-                raise RuntimeError("Room disconnected during SIP startup")
+                raise CallerLeftEarly("Room disconnected during SIP startup")
             return participant.result()
     finally:
         ctx.room.off("disconnected", on_disconnect)
@@ -124,12 +128,12 @@ async def start_session(session, ctx, room_options, agent):
                 not ctx.room.isconnected()
                 or room_options.participant_identity not in ctx.room.remote_participants
             ):
-                raise RuntimeError("Caller disconnected before session startup")
+                raise CallerLeftEarly("Caller disconnected before session startup")
             done, _ = await asyncio.wait(
                 (task, disconnected), return_when=asyncio.FIRST_COMPLETED
             )
             if disconnected in done:
-                raise RuntimeError("Caller disconnected during session startup")
+                raise CallerLeftEarly("Caller disconnected during session startup")
             await task
     finally:
         if not ctx.is_fake_job():
@@ -194,7 +198,12 @@ async def start_voice_call(ctx: JobContext, *, simulation=None) -> None:
         )
     else:
         await ctx.connect()
-        participant = await wait_for_sip(ctx)
+        try:
+            participant = await wait_for_sip(ctx)
+        except (TimeoutError, CallerLeftEarly) as error:
+            logger.info("Caller left before SIP startup: %s", error or "timeout")
+            ctx.shutdown(reason="caller_left_before_sip")
+            return
         office = get_office_profile_by_phone(
             participant.attributes.get("sip.trunkPhoneNumber", "")
         )
@@ -323,6 +332,14 @@ async def start_voice_call(ctx: JobContext, *, simulation=None) -> None:
         await start_session(session, ctx, room_options, AbitaAgent(owners))
         if state.reporter:
             state.reporter.started = True
+    except CallerLeftEarly as error:
+        logger.info("Caller left before session startup: %s", error)
+        try:
+            await close_client()
+        except Exception:
+            logger.error("Startup cleanup failed")
+        ctx.shutdown(reason="caller_disconnected_before_startup")
+        return
     except BaseException as error:
         logger.error("session_start_failed cause=%s", type(error).__name__)
         try:
