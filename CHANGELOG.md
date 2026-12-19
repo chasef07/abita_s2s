@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.9](https://github.com/chasef07/abita_s2s/compare/v0.33.8...v0.33.9) (2026-12-19)
+
+
+### Bug Fixes
+
+* **runtime:** shut down cleanly on early hangups and protect transfer announcements ([#339](https://github.com/chasef07/abita_s2s/issues/339)) ([0c3f894](https://github.com/chasef07/abita_s2s/commit/0c3f894382c8138592cb6074b03e205c78872819))
+
 ## [0.33.8](https://github.com/chasef07/abita_s2s/compare/v0.33.7...v0.33.8) (2026-12-18)
 
 
