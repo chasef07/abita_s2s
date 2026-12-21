@@ -140,10 +140,16 @@ class GreetingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(seeded), 1)
         self.assertEqual(
             seeded[0].text_content,
-            "In a warm tone, say exactly: “Thank you for calling "
-            f"{SPRING_HILL.greeting_name}. This is Sofia. Our appointment system is "
-            "temporarily down, but I can take a request and have staff get back to "
-            "you as soon as it's resolved.” "
+            "In a warm, unhurried tone, pausing briefly between sentences, say "
+            "exactly: “Thank you for calling "
+            f"{SPRING_HILL.greeting_name}. This is Sofia. I apologize for the "
+            f"inconvenience. {SPRING_HILL.greeting_name} is currently experiencing a "
+            "temporary technical issue with our scheduling system. Unfortunately, I "
+            "am unable to schedule, reschedule, or confirm appointments at this "
+            "time. All of our available office staff are "
+            "currently assisting other patients. Rather than keeping you on hold, I "
+            "would be happy to create a priority callback request for our scheduling "
+            "team.” "
             "Then listen.",
         )
         handle = asyncio.get_running_loop().create_future()
