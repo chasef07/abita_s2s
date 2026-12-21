@@ -79,7 +79,7 @@ class ModelConfigTests(unittest.TestCase):
             create_model("", "")
         options = model.call_args.kwargs["extra_kwargs"]["responses_options"]
         self.assertEqual(options["model"], "gpt-6.1-terra")
-        self.assertEqual(options["reasoning"], {"effort": "high"})
+        self.assertEqual(options["reasoning"], {"effort": "medium"})
 
     def test_undelegated_turns_are_judged_by_livekit_default_detector(self):
         with patch.dict(
