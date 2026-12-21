@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.33.10](https://github.com/chasef07/abita_s2s/compare/v0.33.9...v0.33.10) (2026-12-21)
+
+
+### Bug Fixes
+
+* **prompts:** announce scheduling outage and route scheduling to priority callbacks ([f22e22d](https://github.com/chasef07/abita_s2s/commit/f22e22d961920e8409dbc73bf95ac4f9c20db46f))
+* **prompts:** announce scheduling outage and route scheduling to priority callbacks ([068ec58](https://github.com/chasef07/abita_s2s/commit/068ec58dc74384e7aecf52f9a47abeb508ed9410))
+
 ## [0.33.9](https://github.com/chasef07/abita_s2s/compare/v0.33.8...v0.33.9) (2026-12-19)
 
 
