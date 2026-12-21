@@ -254,13 +254,13 @@ class PatientResolver:
             )
         if len(selected) > 1:
             return ambiguous(dob)
-        if selected:
-            return await self._load_patient(
-                selected[0], name, dob, token, phone=True, call_id=call_id
-            )
         if not dob:
             return reply(
                 "needs_identity", "needs_input: What is the patient's date of birth?"
+            )
+        if selected:
+            return await self._load_patient(
+                selected[0], name, dob, token, phone=True, call_id=call_id
             )
         result = await self._middleware.resolve(
             ResolveRequest(firstName=name, dob=dob, office=self.state.call.office.key)
@@ -405,7 +405,7 @@ class PatientResolver:
                 )
         result = reply(
             outcome,
-            f"success: I found the patient record for {receipt.name}. DOB is on file; do not ask for DOB."
+            f"success: I found the patient record for {receipt.name}. DOB matches the record; do not ask for it again."
             f" Insurance on file: {receipt.insuranceCarrier or 'none recorded'}."
             + chart_plans(
                 self.state.plans,

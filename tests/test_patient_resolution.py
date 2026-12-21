@@ -287,7 +287,7 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
     ):
         r, calls = self.resolver([receipt()])
         await self.preload(r)
-        result = await r.resolve("Jane", None)
+        result = await r.resolve("Jane", DOB)
         self.assertEqual(result["outcome"], "verified")
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0]["phone"], r.state.call.caller_phone)
@@ -304,6 +304,29 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await r.resolve("Jane", None))["outcome"], "verified")
         self.assertEqual(len(calls), 1)
 
+    async def test_phone_match_and_first_name_alone_never_verify(self):
+        r, calls = self.resolver([receipt(badDebt=True, insuranceCarrier="Aetna")])
+        await self.preload(r)
+        scheduling = Scheduling(r.state, r, Mock())
+        tools = PatientTools(r, Mock(), scheduling)
+        context = SimpleNamespace(
+            userdata=r.state, function_call=SimpleNamespace(call_id="tool-call")
+        )
+
+        asked = await tools.resolve_patient(context, "Jane", None)
+
+        self.assertEqual(asked, "needs_input: What is the patient's date of birth?")
+        self.assertIsNone(r.state.chart())
+        self.assertIsNone(r.state.identity.claim.dob)
+        self.assertEqual(len(calls), 1)
+
+        verified = await tools.resolve_patient(context, "Jane", DOB)
+
+        self.assertIn("I found the patient record", verified)
+        self.assertIn("Aetna", verified)
+        self.assertEqual(r.state.chart().patientId, "chart-jane")
+        self.assertEqual(len(calls), 1)
+
     async def test_phone_chart_serves_one_activation_and_later_returns_read_fresh(self):
         r, calls = self.resolver(
             [
@@ -317,12 +340,12 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
             r._candidates,
             (Candidate.model_validate(candidate()),),
         )
-        self.assertEqual((await r.resolve("Jane", None))["outcome"], "verified")
+        self.assertEqual((await r.resolve("Jane", DOB))["outcome"], "verified")
         self.assertEqual(r.state.chart().insuranceCarrier, "At call start")
         self.assertEqual(len(calls), 1)
         self.assertEqual((await r.resolve("John", "03/04/1990"))["outcome"], "switched")
 
-        back = await r.resolve("Jane", None)
+        back = await r.resolve("Jane", DOB)
 
         self.assertEqual(back["outcome"], "switched")
         self.assertEqual(r.state.chart().insuranceCarrier, "Read fresh")
@@ -340,7 +363,7 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
         await self.preload(r)
         self.assertEqual((await r.resolve("John", "03/04/1990"))["outcome"], "verified")
 
-        self.assertEqual((await r.resolve("Jane", None))["outcome"], "switched")
+        self.assertEqual((await r.resolve("Jane", DOB))["outcome"], "switched")
 
         self.assertEqual(r.state.chart().insuranceCarrier, "Read fresh")
         self.assertEqual(calls[-1]["patientId"], "chart-jane")
@@ -400,7 +423,7 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
             [chart("call-start"), chart("reloaded"), chart("again")]
         )
         await self.preload(r)
-        await r.resolve("Jane", None)
+        await r.resolve("Jane", DOB)
         self.assertEqual(len(requests), 1)
         revoke(r.state)
 
@@ -608,7 +631,7 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
     async def test_repeating_fuzzy_phone_name_keeps_patient_and_insurance(self):
         r, calls = self.resolver([receipt("chart-john", "John")])
         await self.preload(r)
-        self.assertEqual((await r.resolve("Jon", None))["outcome"], "verified")
+        self.assertEqual((await r.resolve("Jon", DOB))["outcome"], "verified")
         active, since = r.state.chart(), r.state.identity.since
 
         result = await r.resolve("Jon", None)
@@ -760,7 +783,7 @@ class PatientResolutionTests(unittest.IsolatedAsyncioTestCase):
         await started.wait()
         first = asyncio.create_task(r.resolve("Jane", None))
         await asyncio.sleep(0)
-        latest = asyncio.create_task(r.resolve("John", None))
+        latest = asyncio.create_task(r.resolve("John", DOB))
         await asyncio.sleep(0)
         release.set()
         self.assertEqual((await first)["outcome"], "superseded")

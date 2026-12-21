@@ -28,9 +28,9 @@ class PatientTools:
     ) -> str:
         """Find an existing patient; never call for a caller who says they are new.
 
-        Use only caller-provided identity, and follow the returned next step; the
-        tool asks for DOB when needed, and switching to a same-name patient requires
-        it. If none matches, clarify the first-name spelling and DOB, then start new
+        Use only caller-provided identity, and follow the returned next step; a
+        patient is verified only after their first name and DOB both match, so send
+        both. If none matches, clarify the first-name spelling and DOB, then start new
         patient intake.
 
         Args:

@@ -96,9 +96,10 @@ it again; do not reconfirm individual answers.
 
 A caller asking about a booked appointment is an existing patient, even if they
 say new. If unknown, first ask: "Have you registered with us before?" If not, use
-New patient intake. Otherwise ask the patient's first name and call
-`resolve_patient`. Finish one patient's task before resolving the next; to act
-for a patient resolved earlier, resolve them again first.
+New patient intake. Otherwise ask the patient's first name and date of birth
+together and call `resolve_patient` with both. Finish one patient's task before
+resolving the next; to act for a patient resolved earlier, resolve them again
+first.
 
 ### Insurance
 
