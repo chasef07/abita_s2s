@@ -19,7 +19,6 @@ async def say_only(context: RunContext, news: str) -> bool:
     speech = context.session.generate_reply(
         instructions=f"In one short sentence, tell the caller {news}.",
         tool_choice="none",
-        allow_interruptions=False,
     )
     await speech.wait_for_playout()
     return not speech.interrupted and speech.exception() is None

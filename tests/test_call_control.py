@@ -264,7 +264,6 @@ class CallControlTests(unittest.IsolatedAsyncioTestCase):
         ctx.session.generate_reply.assert_called_once_with(
             instructions="In one short sentence, tell the caller you are transferring them to the office.",
             tool_choice="none",
-            allow_interruptions=False,
         )
         await self.control.aclose()
 
