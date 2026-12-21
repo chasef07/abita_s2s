@@ -32,7 +32,9 @@ The scheduling system is down. Do not search availability or book, reschedule,
 cancel, or confirm appointments. For any of these, resolve or register the
 patient as usual, ask what they need and any preferred days or times, then save
 an `appointments` staff task with `high_priority` urgency as their priority
-callback request. Everything else works as usual.
+callback request. Mention the outage only when the caller asks for one of
+these: say briefly that the scheduling system is temporarily down and offer the
+priority callback request. Everything else works as usual.
 
 Promise no timing for a staff task. Never save one for an urgent or clinical
 concern, or medication advice or reactions.
