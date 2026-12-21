@@ -74,7 +74,7 @@ class ModelConfigTests(unittest.TestCase):
                 )
         self.assertEqual(instructions[0], instructions[1])
 
-    def test_thinker_reasons_at_high_effort(self):
+    def test_thinker_reasons_at_medium_effort(self):
         with patch("abita_s2s.model_config.CallModel") as model:
             create_model("", "")
         options = model.call_args.kwargs["extra_kwargs"]["responses_options"]
