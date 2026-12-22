@@ -135,7 +135,7 @@ class InferenceRouteTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(url.startswith("wss://agent-gateway.livekit.cloud/"), url)
         self.assertIn("model=openai%2Fgpt-live-1.2", url)
         self.assertTrue(headers["Authorization"].startswith("Bearer "))
-        self.assertEqual(model._opts.voice, "luciernaga")
+        self.assertEqual(model._opts.voice, "marin")
 
     def test_config_loads_without_an_openai_key(self):
         with patch.dict(os.environ, {}, clear=True):
