@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.34.0](https://github.com/chasef07/abita_s2s/compare/v0.33.10...v0.34.0) (2026-12-22)
+
+
+### Features
+
+* **voice:** run gpt-live-1.2 with the luciernaga voice ([#354](https://github.com/chasef07/abita_s2s/issues/354)) ([2281521](https://github.com/chasef07/abita_s2s/commit/22815211831fa7478688e50773dd8055ce9f145a))
+
+
+### Bug Fixes
+
+* **prompts:** decline requests unrelated to the clinic or eye care ([#353](https://github.com/chasef07/abita_s2s/issues/353)) ([550b3f2](https://github.com/chasef07/abita_s2s/commit/550b3f26623c43946f79a4c991b2e6e6047571ec))
+* **prompts:** reword stiff lines and ask for email on its own ([#349](https://github.com/chasef07/abita_s2s/issues/349)) ([540a738](https://github.com/chasef07/abita_s2s/commit/540a7385dba190f185ec0b96726e1dd0493c0f55))
+* **prompts:** say "one moment" when a caller asks for a person ([#352](https://github.com/chasef07/abita_s2s/issues/352)) ([7b449c6](https://github.com/chasef07/abita_s2s/commit/7b449c689bb37cb90e08347072a28cfbeadf9226))
+
 ## [0.33.10](https://github.com/chasef07/abita_s2s/compare/v0.33.9...v0.33.10) (2026-12-21)
 
 
