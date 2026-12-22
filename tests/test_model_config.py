@@ -101,7 +101,7 @@ class CallModelTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         with patch.object(DuplexSession, "_main_task", idle):
             self.model = CallModel(
-                model="openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+                model="openai/gpt-live-1.2", api_key="offline", api_secret="offline"
             )
             self.live = self.model.session()
         self.addAsyncCleanup(self.model.aclose)
@@ -133,9 +133,9 @@ class InferenceRouteTests(unittest.IsolatedAsyncioTestCase):
         self.addAsyncCleanup(live.aclose)
         url, headers = live._create_ws_url_and_headers()
         self.assertTrue(url.startswith("wss://agent-gateway.livekit.cloud/"), url)
-        self.assertIn("model=openai%2Fgpt-live-1.1", url)
+        self.assertIn("model=openai%2Fgpt-live-1.2", url)
         self.assertTrue(headers["Authorization"].startswith("Bearer "))
-        self.assertEqual(model._opts.voice, "bossa")
+        self.assertEqual(model._opts.voice, "luciernaga")
 
     def test_config_loads_without_an_openai_key(self):
         with patch.dict(os.environ, {}, clear=True):
