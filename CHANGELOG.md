@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/chasef07/abita_s2s/compare/v0.34.0...v0.35.0) (2026-12-22)
+
+
+### Features
+
+* **voice:** switch to the marin voice ([#355](https://github.com/chasef07/abita_s2s/issues/355)) ([ea6a58e](https://github.com/chasef07/abita_s2s/commit/ea6a58ec77d442d180465ae6105887f154c2f612))
+
 ## [0.34.0](https://github.com/chasef07/abita_s2s/compare/v0.33.10...v0.34.0) (2026-12-22)
 
 
