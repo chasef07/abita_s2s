@@ -32,7 +32,7 @@ class SilenceCheckInTests(unittest.IsolatedAsyncioTestCase):
         self.backend = BackendResponses()
         self.session = AgentSession(
             llm=DuplexModel(
-                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+                "openai/gpt-live-1.2", api_key="offline", api_secret="offline"
             )
         )
         self.control = SimpleNamespace(leaving=False)
@@ -145,7 +145,7 @@ class BackendCallerTurnTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         with patch.object(DuplexSession, "_main_task", idle):
             model = DuplexModel(
-                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+                "openai/gpt-live-1.2", api_key="offline", api_secret="offline"
             )
             self.live = DuplexSession(model)
         self.addAsyncCleanup(model.aclose)

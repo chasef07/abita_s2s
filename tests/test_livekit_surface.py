@@ -47,7 +47,7 @@ class LiveKitSurfaceTests(unittest.IsolatedAsyncioTestCase):
         """LiveKit traces the thinker only through this private event; we no longer do."""
         with patch.object(DuplexSession, "_main_task", idle):
             model = DuplexModel(
-                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+                "openai/gpt-live-1.2", api_key="offline", api_secret="offline"
             )
             live = DuplexSession(model)
         self.addAsyncCleanup(model.aclose)
@@ -78,7 +78,7 @@ class LiveKitSurfaceTests(unittest.IsolatedAsyncioTestCase):
     async def test_each_private_member_read_exists_on_a_live_session(self):
         with patch.object(DuplexSession, "_main_task", idle):
             model = DuplexModel(
-                "openai/gpt-live-1.1", api_key="offline", api_secret="offline"
+                "openai/gpt-live-1.2", api_key="offline", api_secret="offline"
             )
             live = DuplexSession(model)
         self.addAsyncCleanup(model.aclose)
