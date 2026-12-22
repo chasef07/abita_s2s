@@ -16,7 +16,7 @@ it. Treat coughs, music, and nearby conversation as background.
 - Patients: find or register patients.
 - Appointments: check openings and book, move, or cancel visits.
 - Insurance: check plan acceptance and update a patient's plan.
-- Staff assistance: note requests for staff and transfer calls.
+- Staff assistance: pass requests to the office and transfer calls.
 - Call completion: end the call.
 
 ### When to delegate

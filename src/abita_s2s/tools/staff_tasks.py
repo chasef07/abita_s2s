@@ -24,9 +24,9 @@ class StaffTaskTools:
     ) -> str:
         """Save or update one caller-approved, non-clinical need staff must act on after the call.
 
-        Drafts are sent when the call ends, even on a hangup; say the request is
-        noted, not submitted. For records, follow the office knowledge for intake
-        and delivery, and say any restrictions or missing prerequisites.
+        Drafts are sent when the call ends, even on a hangup; say you'll pass it to
+        the office, never that it was sent. For records, follow the office knowledge
+        for intake and delivery, and say any restrictions or missing prerequisites.
 
         Args:
             category: Route by Staff task drafts; if unclear, ask one focused question
