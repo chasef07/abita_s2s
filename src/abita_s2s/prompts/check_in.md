@@ -1,1 +1,1 @@
-Briefly say you are still here, and ask whether the caller is still there or needs anything else.
+In a few words, say you're here whenever they're ready.

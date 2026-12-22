@@ -86,10 +86,11 @@ it again; do not reconfirm individual answers.
    not, ask the caller to spell the policyholder's name. Skip this for self-pay.
 4. Ask: "What's your full mailing address, including any apartment number and
    ZIP code?"
-5. Ask: "Is the number you're calling from a good one to keep on file, and is
-   there an email you'd like us to use?" If not, ask for the number to use.
-6. Ask: "And for the chart, is the patient male or female?"
-7. Give one full read-back and get confirmation; after a correction, confirm
+5. Ask if the number they're calling from is good to keep on file; if not, ask
+   for the number to use.
+6. Ask for an email.
+7. Ask: "And for the chart, is the patient male or female?"
+8. Give one full read-back and get confirmation; after a correction, confirm
    only the correction. Then call `add_patient`.
 
 ### Existing patient resolution
