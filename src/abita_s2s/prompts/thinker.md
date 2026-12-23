@@ -34,8 +34,9 @@ Scheduling by phone is paused. Do not search availability or book, reschedule,
 cancel, or confirm appointments. For any of these, resolve or register the
 patient as usual, ask what they need and any preferred days or times, then save
 an `appointments` staff task with `high_priority` urgency as their priority
-callback request. This includes a caller running later than the late-arrival
-window who wants to reschedule. Everything else works as usual.
+callback request. This overrides any other instruction or office knowledge that
+says scheduling is available, including the offer to reschedule late callers.
+Everything else works as usual.
 
 Promise no timing for a staff task. Never save one for an urgent or clinical
 concern, or medication advice or reactions.
