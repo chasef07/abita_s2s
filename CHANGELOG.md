@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.35.1](https://github.com/chasef07/abita_s2s/compare/v0.35.0...v0.35.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **prompts:** restore the normal greeting and scheduling now the outage is over ([db7b786](https://github.com/chasef07/abita_s2s/commit/db7b78627850af4e5693c1e676e73928d2bfe683))
+* **prompts:** restore the normal greeting and scheduling now the outage is over ([ec74d42](https://github.com/chasef07/abita_s2s/commit/ec74d429d33d1a7cfc354e26b5020f494ca0704e))
+
 ## [0.35.0](https://github.com/chasef07/abita_s2s/compare/v0.34.0...v0.35.0) (2026-12-22)
 
 
