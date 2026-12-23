@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.35.2](https://github.com/chasef07/abita_s2s/compare/v0.35.1...v0.35.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **prompts:** make the scheduling pause override office knowledge ([fb747d6](https://github.com/chasef07/abita_s2s/commit/fb747d6973aa2eca672dde60d141e75f38698d6b))
+* **prompts:** pause scheduling by phone and take priority callbacks ([4f70a52](https://github.com/chasef07/abita_s2s/commit/4f70a52208e9bdd42738ad43856c07212fd90660))
+* **prompts:** pause scheduling by phone and take priority callbacks ([b92eef3](https://github.com/chasef07/abita_s2s/commit/b92eef3ad2a18ba65847b0671d01f870a34e98e2))
+* **prompts:** route late-arrival reschedules through the pause ([82b0876](https://github.com/chasef07/abita_s2s/commit/82b0876e7288237d7ea518e6ab4ac39afa965eb8))
+
 ## [0.35.1](https://github.com/chasef07/abita_s2s/compare/v0.35.0...v0.35.1) (2026-12-23)
 
 
