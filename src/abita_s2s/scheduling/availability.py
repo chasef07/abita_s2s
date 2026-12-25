@@ -24,6 +24,14 @@ SHARED_OFFICE_CHOICE = "needs_input: Ask for Hollywood or Sweetwater on those of
 
 Selection = tuple[str, CoverageType, tuple[str, datetime]]
 
+WINDOW_DAYS = 14
+SEARCH_DAYS = 3 * WINDOW_DAYS
+
+
+def window_end(start: date, days: int) -> str:
+    """The last day searched; the middleware adds one window at a time while all are empty."""
+    return (start + timedelta(days=days - 1)).isoformat()
+
 
 def slot_identity(slot: Slot) -> tuple[str, datetime]:
     """One bookable choice per provider and start, whichever middleware column backs it."""
@@ -332,15 +340,17 @@ class Offers:
             )
         self._slots.clear()
         first = key.start.isoformat()
-        through = (key.start + timedelta(days=13)).isoformat()
+        through = window_end(key.start, WINDOW_DAYS)
         expired = False
         if not isinstance(result, SchedulingFailure):
             decision = result.insuranceDecision
+            through = result.searchedThrough or through
             if (
                 (result.searchedFrom is not None and result.searchedFrom != first)
-                or (
-                    result.searchedThrough is not None
-                    and result.searchedThrough != through
+                or through
+                not in (
+                    window_end(key.start, days)
+                    for days in range(WINDOW_DAYS, SEARCH_DAYS + 1, WINDOW_DAYS)
                 )
                 or any(not first <= slot.date <= through for slot in result.slots)
             ):
@@ -361,7 +371,7 @@ class Offers:
                 expiry = result.bookingTokenExpiresAt
                 if expiry is not None and expiry > self._now():
                     self._failures.pop(key, None)
-                    return self._offer(result.slots, key, expiry)
+                    return self._offer(result.slots, key, expiry, through)
                 expired = True
                 result = SchedulingFailure(reason="expired_inventory")
         if (
@@ -414,21 +424,29 @@ class Offers:
                 else "blocked: No providers are eligible for the selected office, visit type, and patient requirements. Confirm the office and visit type or ask staff for help; changing dates will not resolve this restriction.",
             )
             return self._remember(answer)
+        openings = f"openings with {key.doctor}" if key.doctor else "eligible openings"
+        advice = (
+            "Offer a staff request; search later dates only if the caller asks."
+            if through == window_end(key.start, SEARCH_DAYS)
+            else "Ask what other dates work."
+        )
+        if key.doctor:
+            advice += " To see another doctor, confirm the plan first."
         answer = reply(
             "none",
-            f"no_results: No openings with {key.doctor} in the searched window. Ask what other dates work. To see another doctor, confirm the plan first."
-            if key.doctor
-            else "no_results: No eligible openings in the searched window. Ask what other dates work.",
+            f"no_results: No {openings} in the searched window. {advice}",
             searchedFrom=first,
             searchedThrough=through,
         )
         return self._remember(answer)
 
     def _offer(
-        self, slots: list[Slot], key: AvailabilitySearch, expiry: datetime
+        self,
+        slots: list[Slot],
+        key: AvailabilitySearch,
+        expiry: datetime,
+        through: str,
     ) -> dict:
-        first = key.start.isoformat()
-        through = (key.start + timedelta(days=13)).isoformat()
         choices = {}
         for slot in sorted(
             slots,
@@ -444,10 +462,16 @@ class Offers:
             self._slots[ref] = self._issued[ref] = OfferedSlot(
                 slot, key.context, key.office, key.visit, expiry, key.moved_id
             )
+        earliest = min(slot.start for slot in choices.values()).date()
+        gap = (
+            f" Nothing is open before {earliest:%A, %B} {earliest.day}; tell the caller."
+            if earliest.isoformat() > window_end(key.start, WINDOW_DAYS)
+            else ""
+        )
         answer = reply(
             "found",
-            "success: Found eligible openings.",
-            searchedFrom=first,
+            f"success: Found eligible openings.{gap}",
+            searchedFrom=key.start.isoformat(),
             searchedThrough=through,
             slots=[
                 {

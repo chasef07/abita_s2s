@@ -24,7 +24,7 @@ class SchedulingTools:
         office: SchedulingOfficeChoice | None = None,
         rescheduleAppointmentRef: str | None = None,
     ) -> str:
-        """Find eligible slots for the active patient in a 14-day Eastern-time window.
+        """Find the active patient's first two-week Eastern-time window with openings, up to six weeks out.
 
         Requires a resolved or registered patient and no unfinished insurance write.
         With a plan, only doctors who take it are searched.
@@ -35,7 +35,7 @@ class SchedulingTools:
             rescheduleAppointmentRef: The loaded appointment being moved; every search for
                 a move sends it; omit it for a new visit.
             startDate: YYYY-MM-DD, tomorrow or later; null defaults to tomorrow.
-                To search the next window, use the day after the returned searched-through date.
+                For dates past the results, use the day after the searched-through date.
             office: Required caller-selected office for Hollywood/Sweetwater calls;
                 omit for other offices and to keep a moved appointment at its office.
                 Hollywood routine_vision callers may also choose north-miami-beach-optical;
