@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.35.3](https://github.com/chasef07/abita_s2s/compare/v0.35.2...v0.35.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **prompts:** resume phone scheduling ([67e9db3](https://github.com/chasef07/abita_s2s/commit/67e9db303ceb7ea87431ad86f9ba51029b58d6f6))
+* **prompts:** resume phone scheduling ([466ba97](https://github.com/chasef07/abita_s2s/commit/466ba97242ee3cf755fcd02f05b770eaa4e65a10))
+
 ## [0.35.2](https://github.com/chasef07/abita_s2s/compare/v0.35.1...v0.35.2) (2026-12-23)
 
 
