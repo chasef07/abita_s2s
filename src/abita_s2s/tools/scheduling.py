@@ -61,7 +61,8 @@ class SchedulingTools:
         Args:
             appointmentSlotRef: The slot reference copied from the result line whose time you read back.
             appointmentReason: The visit reason the caller already gave, in their words. Never diagnose.
-            readBack: True only after the caller confirms the read-back; otherwise null.
+            readBack: True only after the caller says yes to a separate read-back; otherwise null.
+                Choosing an offered time does not count.
             referringDoctor: The referring doctor's name, or null if the caller gave none.
             referringDoctorPhone: The referring doctor's phone, or null if unknown.
             referringDoctorAddress: The referring doctor's office address, or null if unknown.
