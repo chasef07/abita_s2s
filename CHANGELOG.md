@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.1](https://github.com/chasef07/abita_s2s/compare/v0.36.0...v0.36.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **prompts:** sound natural on calls and require a read-back before booking ([#363](https://github.com/chasef07/abita_s2s/issues/363)) ([4c02e72](https://github.com/chasef07/abita_s2s/commit/4c02e7230f08106c31b3c06d79f9ad9936e2af51))
+
 ## [0.36.0](https://github.com/chasef07/abita_s2s/compare/v0.35.3...v0.36.0) (2027-01-01)
 
 
