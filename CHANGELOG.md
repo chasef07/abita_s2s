@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/chasef07/abita_s2s/compare/v0.35.3...v0.36.0) (2027-01-01)
+
+
+### Features
+
+* **scheduling:** accept availability up to six weeks out ([#351](https://github.com/chasef07/abita_s2s/issues/351)) ([36c6ed5](https://github.com/chasef07/abita_s2s/commit/36c6ed5620fa39f96de6eaed2f5fee1048622f5a))
+
 ## [0.35.3](https://github.com/chasef07/abita_s2s/compare/v0.35.2...v0.35.3) (2026-12-27)
 
 
