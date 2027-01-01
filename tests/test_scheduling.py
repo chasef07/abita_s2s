@@ -640,6 +640,62 @@ class SchedulingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("do not", stopped.lower())
         self.assertEqual(len(requests), 3)
 
+    async def test_look_ahead_openings_tell_the_caller_about_the_gap(self):
+        for start, through, gap in (
+            ("2026-09-28T09:00", "2026-09-28", None),
+            ("2026-09-29T09:00", "2026-10-12", "Tuesday, September 29"),
+            ("2026-10-26T09:00", "2026-10-26", "Monday, October 26"),
+        ):
+            with self.subTest(start=start):
+                owner, requests = self.owner(
+                    [
+                        inventory(
+                            slots=[slot(start=start)],
+                            searchedFrom="2026-09-15",
+                            searchedThrough=through,
+                        ),
+                        booking(),
+                    ]
+                )
+                output = await self.tool(
+                    owner, "list_available_appointments", visitType="medical"
+                )
+                self.assertTrue(output.startswith("success:"), output)
+                self.assertIn(f"Searched 2026-09-15 through {through}", output)
+                if gap:
+                    self.assertIn(f"Nothing is open before {gap}; tell", output)
+                else:
+                    self.assertNotIn("Nothing is open before", output)
+                booked = await self.book(owner, soonest(output)[0])
+                self.assertTrue(booked.startswith("success:"), booked)
+                self.assertEqual(
+                    requests[-1][1]["bookingToken"], f"token-Dr. Austin Bach-{start}-12"
+                )
+
+    async def test_six_empty_weeks_offer_staff_instead_of_more_dates(self):
+        for through, expected, absent in (
+            ("2026-09-28", "Ask what other dates work.", "staff request"),
+            ("2026-10-26", "Offer a staff request", "Ask what other dates work."),
+        ):
+            with self.subTest(through=through):
+                owner, _ = self.owner(
+                    [
+                        inventory(
+                            outcome="no_availability",
+                            slots=[],
+                            searchedFrom="2026-09-15",
+                            searchedThrough=through,
+                        )
+                    ]
+                )
+                output = await self.tool(
+                    owner, "list_available_appointments", visitType="medical"
+                )
+                self.assertTrue(output.startswith("no_results:"), output)
+                self.assertIn(f"Searched 2026-09-15 through {through}", output)
+                self.assertIn(expected, output)
+                self.assertNotIn(absent, output)
+
     async def test_malformed_availability_is_blocked_and_retry_is_bounded(self):
         base = inventory()["slots"][0]
         malformed = [
@@ -651,6 +707,10 @@ class SchedulingTests(unittest.IsolatedAsyncioTestCase):
             inventory(status="error"),
             inventory(searchedFrom="2026-09-15bogus"),
             inventory(searchedThrough="2026-09-29"),
+            inventory(searchedThrough="2026-11-09"),
+            inventory(
+                slots=[slot(start="2026-10-13T09:00")], searchedThrough="2026-10-12"
+            ),
             inventory(slots=[{**base, "bookingToken": " "}]),
         ] + [
             inventory(slots=[{**base, "datetime": value}])
